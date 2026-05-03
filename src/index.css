@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 354 78% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 350 85% 58%;
+
+    --secondary: 350 60% 96%;
+    --secondary-foreground: 0 0% 13%;
+
+    --muted: 350 30% 96%;
+    --muted-foreground: 0 0% 35%;
+
+    --accent: 350 80% 94%;
+    --accent-foreground: 354 80% 22%;
+
+    --destructive: 0 84.2% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 350 25% 88%;
+    --input: 350 25% 90%;
+    --ring: 354 78% 42%;
+
+    --radius: 1rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-soft:
+      radial-gradient(1200px 600px at 8% -10%, hsl(350 95% 70% / 0.55), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, hsl(15 95% 60% / 0.45), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, hsl(340 90% 45% / 0.55), transparent 60%),
+      linear-gradient(160deg, hsl(355 85% 22%) 0%, hsl(354 90% 38%) 45%, hsl(0 80% 18%) 100%);
+    --shadow-soft: 0 10px 40px -10px hsl(354 75% 48% / 0.28);
+    --shadow-card: 0 8px 30px -8px hsl(354 50% 30% / 0.12);
+    --shadow-input: 0 1px 2px hsl(354 30% 30% / 0.04);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 20% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 20% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 354 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 350 85% 65%;
+    --secondary: 0 25% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 15% 12%;
+    --muted-foreground: 0 5% 65%;
+    --accent: 354 50% 18%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 25% 18%;
+    --input: 0 25% 16%;
+    --ring: 354 80% 55%;
+    --gradient-soft:
+      radial-gradient(1000px 600px at 10% -10%, hsl(354 90% 35% / 0.55), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, hsl(10 85% 30% / 0.5), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, hsl(354 90% 25% / 0.6), transparent 60%),
+      linear-gradient(160deg, hsl(0 60% 6%) 0%, hsl(354 70% 12%) 50%, hsl(0 0% 3%) 100%);
+    --shadow-soft: 0 10px 40px -10px hsl(354 80% 50% / 0.4);
+    --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.5);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  /* Smart contrast surfaces: each surface declares its own bg + matching fg,
+     so descendant text automatically reads correctly regardless of what
+     sits behind the surface (e.g. the deep-red page background). */
+  .app-card {
+    @apply rounded-3xl border border-border/60 bg-card/90 text-card-foreground backdrop-blur-md shadow-card transition-all duration-300;
+  }
+  .app-card-hover {
+    @apply hover:-translate-y-0.5 hover:shadow-soft hover:border-primary/40;
+  }
+  .app-surface {
+    @apply rounded-[2rem] border border-border/60 bg-card/85 text-card-foreground backdrop-blur-xl shadow-card;
+  }
+  .app-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card/80 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur-sm;
+  }
+
+  /* Explicit "on a colored surface" helpers — use when you intentionally
+     place content on the red background or the primary gradient. */
+  .on-primary,
+  .on-red {
+    @apply text-primary-foreground;
+  }
+  .on-dark {
+    color: hsl(0 0% 100%);
+  }
+}
+
+/* Smart contrast: ANY red surface forces white text on all descendants
+   (titles, paragraphs, muted labels, links). This guarantees readability
+   on cards, sections, and components that use the primary red theme. */
+@layer utilities {
+  .bg-primary,
+  .bg-gradient-primary,
+  .on-red {
+    color: hsl(0 0% 100%);
+  }
+  .bg-primary *,
+  .bg-gradient-primary *,
+  .on-red * {
+    color: inherit;
+    border-color: hsl(0 0% 100% / 0.25);
+  }
+  .bg-primary .text-muted-foreground,
+  .bg-gradient-primary .text-muted-foreground,
+  .on-red .text-muted-foreground,
+  .bg-primary .text-secondary-foreground,
+  .bg-gradient-primary .text-secondary-foreground,
+  .on-red .text-secondary-foreground,
+  .bg-primary .text-accent-foreground,
+  .bg-gradient-primary .text-accent-foreground,
+  .on-red .text-accent-foreground {
+    color: hsl(0 0% 100% / 0.85);
+  }
+}
